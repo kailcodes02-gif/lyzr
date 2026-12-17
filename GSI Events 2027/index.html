@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Lyzr Events Charter 2027</title>
+<meta name="description" content="The Lyzr Events Charter for 2027: every GSI and partner event we go to and host, why we go, and who is on it.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<!-- Microsoft sign-in (MSAL 5.22.0, served from this folder) -->
+<script src="assets/vendor/msal-browser.min.js"></script>
+<script src="assets/vendor/msal-redirect-bridge.min.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="lyzr-lockup" viewBox="2.449 0 198.551 34">
+    <path fill="#FE4B1E" d="M55 21L47.6267 34H2.89478L55 21Z"/>
+    <path fill="#FE4B1E" d="M43.9352 9.21432L40.3648 20.8969L2.44928 31.9337L43.9352 9.21432Z"/>
+    <path fill="#FE4B1E" d="M34.1098 10.6493L34.0641 5.80164e-05C33.0913 5.51002 29.7951 9.74939 20.8644 18.5746L34.1098 10.6493Z"/>
+    <path fill="#1F2022" d="M67 34.0002V30.9005L71.5415 30.1256V3.97175L67 3.19682V0.097109H81.8808V3.19682L77.146 3.97175V30.1256C79.0303 30.4646 81.301 30.7068 83.7651 30.7068C89.0313 30.7068 94.0077 29.3507 97.0515 25.476H100.627L95.2155 34.0002H67Z"/>
+    <path fill="#1F2022" d="M104.675 34.0002V30.9005L109.313 30.1256V24.1199L98.2975 3.97175L94.6256 3.19682V0.097109H108.83V3.19682L104.385 3.97175L112.792 19.7609H112.985L121.585 3.97175L117.14 3.19682V0.097109H129.605V3.24526L125.643 3.97175L114.918 23.5387V30.1256L119.556 30.9005V34.0002H104.675Z"/>
+    <path fill="#1F2022" d="M129.995 34.0002V31.0943L153.959 3.77802C151.688 3.43899 149.321 3.29369 146.615 3.29369C140.769 3.29369 136.807 4.74668 134.537 8.81506H130.768L135.889 0.097109H162.655V2.61563L138.305 30.3193C140.817 30.6584 143.523 30.8037 146.615 30.8037C153.041 30.8037 157.341 29.3507 160.046 25.2823H163.815L158.694 34.0002H129.995Z"/>
+    <path fill="#1F2022" d="M166.214 34.0002V30.9005L170.949 30.1256V3.97175L166.214 3.19682V0.097109H176.36C178.437 0.097109 181.674 0.000244141 183.22 0.000244141C192.158 0.000244141 197.521 3.39056 197.521 9.15409C197.521 15.1114 191.869 17.7267 186.312 18.1142C188.003 19.5188 189.791 21.0686 192.497 24.3136L197.521 30.3193L201 30.7068V34.0002H192.883C191.144 31.8692 183.993 22.4732 180.321 18.4048H176.553V30.1256L181.384 30.9005V34.0002H166.214ZM176.553 15.2082H181.868C187.182 15.2082 190.854 13.8521 190.854 9.39626C190.854 5.08571 187.472 3.29369 182.496 3.29369C180.515 3.29369 178.437 3.58429 176.553 3.97175V15.2082Z"/>
+  </symbol>
+</svg>
+
+<!-- Sign-in. Also the landing page for the Microsoft popup, which hands the result back to the main window. -->
+<div class="signin" id="signin">
+  <header class="lhead">
+    <div class="lwrap lrow">
+      <svg class="logo" role="img" aria-label="Lyzr"><use href="#lyzr-lockup"/></svg>
+      <span class="lkick">Events Charter 2027</span>
+      <button class="btn ghost sm lsign" type="button" data-signin hidden>Sign in</button>
+    </div>
+  </header>
+  <main class="lwrap">
+    <section class="lhero">
+      <div class="lcopy">
+        <p class="eyebrow">Lyzr · GSI &amp; partner marketing</p>
+        <h1>The Lyzr Events Charter for 2027</h1>
+        <p class="lede">One plan for every partner event we go to and every event we host in 2027: where we will be, why we are going, what we expect to come back with, and who from Lyzr is on it.</p>
+        <div class="lcta">
+          <button class="btn ms" id="signinBtn" type="button" hidden>
+            <svg width="16" height="16" viewBox="0 0 21 21" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M11 0h10v10H11z"/><path fill="#00A4EF" d="M0 11h10v10H0z"/><path fill="#FFB900" d="M11 11h10v10H11z"/></svg>
+            Sign in with Microsoft
+          </button>
+          <p class="muted small" id="signinMsg">Checking your sign-in…</p>
+        </div>
+      </div>
+      <aside class="lstats" aria-label="The 2027 calendar at a glance">
+        <div class="lnums">
+          <div><b id="lsEvents">259</b><span>events mapped</span></div>
+          <div><b id="lsPartners">145</b><span>partners tracked</span></div>
+          <div><b id="lsRegions">10</b><span>regions</span></div>
+          <div><b>12</b><span>months, Jan–Dec 2027</span></div>
+        </div>
+        <div class="lmonths" id="lsMonths" aria-hidden="true"></div>
+        <p class="muted small">Events per month in 2027</p>
+      </aside>
+    </section>
+
+    <section class="lpillars">
+      <div><span class="ln">01</span><h3>Where we go</h3><p>GSI, SI, consultancy, hyperscaler, analyst and publication events, with the partners likely in the room and how we get in.</p></div>
+      <div><span class="ln">02</span><h3>Why we go</h3><p>Each event carries an objective and an expected outcome, so every trip has a reason and a result to report back.</p></div>
+      <div><span class="ln">03</span><h3>Who goes, and what they do</h3><p>Owners, attendees, speakers and booth staff, each with a role and a clear line on what they will do there.</p></div>
+      <div><span class="ln">04</span><h3>What we host</h3><p>At least one Lyzr-hosted evening a month in every region: sunset sails, closed-door roundtables, CXO dinners.</p></div>
+    </section>
+
+    <section class="lhow">
+      <h2>How the charter works</h2>
+      <ol>
+        <li><b>Everyone weighs in.</b> Mark the events you think matter and say what we should do there: attend, 1:1s, sponsor, booth, speak or host a side event.</li>
+        <li><b>Ask to go.</b> The charter owners (Anju, Ankita, Rohit and Kailash) review requests and assign people.</li>
+        <li><b>Set the goal.</b> Each event gets an objective, an expected outcome and notes the whole team can add to.</li>
+        <li><b>Stay in the loop.</b> Your space shows your events and what needs you; notifications tell you when you are assigned, mentioned or approved.</li>
+      </ol>
+      <button class="btn ms" type="button" data-signin hidden>
+        <svg width="16" height="16" viewBox="0 0 21 21" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M11 0h10v10H11z"/><path fill="#00A4EF" d="M0 11h10v10H0z"/><path fill="#FFB900" d="M11 11h10v10H11z"/></svg>
+        Sign in with your Lyzr Microsoft account
+      </button>
+    </section>
+  </main>
+  <footer class="lwrap lfoot muted small">Lyzr internal · for the Lyzr team only · sign in with your @lyzr.com Microsoft account</footer>
+</div>
+<script>
+  // MSAL 5: when this page opens inside the sign-in popup with the answer in the URL,
+  // pass it back to the main window and stop here.
+  window.__msalBridging = false;
+  (function () {
+    var hasResponse = /[#?&](code|error)=/.test(location.hash + location.search);
+    var inPopup = !!window.opener || window.parent !== window;
+    if (hasResponse && inPopup) {
+      window.__msalBridging = true;
+      document.getElementById('signinMsg').textContent = 'Finishing sign-in…';
+      if (!window.msalRedirectBridge) { document.getElementById('signinMsg').textContent = 'Sign-in relay failed to load. Close this window and try again.'; return; }
+      msalRedirectBridge.broadcastResponseToMainFrame().catch(function (e) {
+        document.getElementById('signinMsg').textContent = 'Sign-in relay failed: ' + ((e && (e.errorCode || e.message)) || e) + '. Close this window and try again.';
+      });
+    } else if (hasResponse) {
+      history.replaceState(null, '', location.pathname);
+    }
+  })();
+</script>
+
+<div id="app" hidden>
+<header class="top">
+  <div class="wrap brand">
+    <svg class="logo" role="img" aria-label="Lyzr"><use href="#lyzr-lockup"/></svg>
+    <div class="titles">
+      <h1 id="title">Partner Events 2027</h1>
+      <p id="subtitle" class="muted"></p>
+    </div>
+    <div class="me">
+      <span class="sync" id="sync">Loading…</span>
+      <button class="bell" id="bellBtn" type="button" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+        <span class="badge" id="bellN" hidden></span>
+      </button>
+      <button class="mebtn" id="meBtn" type="button" aria-haspopup="true"><span class="av" id="meAv"></span><span id="meName">…</span></button>
+    </div>
+  </div>
+  <nav class="wrap tabs" aria-label="Sections">
+    <a class="tab" href="#me" data-tab="me">My space</a>
+    <a class="tab" href="#timeline" data-tab="timeline">All events</a>
+    <a class="tab" href="#team" data-tab="team">Team</a>
+    <a class="tab" href="#plan" data-tab="plan">Event plan</a>
+    <a class="tab" href="#requests" data-tab="requests">Requests <span class="tbadge" id="reqN" hidden></span></a>
+    <a class="tab" href="#hosted" data-tab="hosted">Lyzr-hosted</a>
+    <a class="tab" href="#media" data-tab="media">Media &amp; newsletters</a>
+    <a class="tab" href="#partners" data-tab="partners">Partners</a>
+    <a class="tab" href="#guide" data-tab="guide">How it works</a>
+  </nav>
+</header>
+<div class="npanel" id="npanel" hidden role="dialog" aria-label="Notifications"></div>
+<div class="menu" id="meMenu" hidden role="menu"></div>
+
+<div class="fbar">
+  <div class="wrap">
+    <div class="frow">
+      <input id="q" class="search" type="search" placeholder="Search events, partners, cities…" autocomplete="off" aria-label="Search">
+      <div class="seg" id="accessSeg" role="group" aria-label="Who can attend"></div>
+      <div class="fbtns" id="fbtns"></div>
+      <button class="link" id="clearAll" type="button" hidden>Clear filters</button>
+    </div>
+    <div class="presets" id="presets" role="toolbar" aria-label="Quick views"></div>
+  </div>
+</div>
+<div class="pop" id="pop" hidden></div>
+
+<main class="wrap main">
+  <section id="sec-me" class="sec"></section>
+
+  <section id="sec-timeline" class="sec" hidden>
+    <div class="overview" id="overview" aria-label="Events per month"></div>
+    <div class="sumrow">
+      <div class="sum" id="summary"></div>
+      <div class="tools"><button class="btn" id="addEvent" type="button">+ Add event</button><button class="btn ghost" id="exportEvents" type="button">Export CSV</button></div>
+    </div>
+    <p class="howto">Click an event to open it: mark your interest, say what you think we should do, ask to go, and see the objective and who is going.</p>
+    <div id="tl"></div>
+  </section>
+
+  <section id="sec-team" class="sec" hidden></section>
+
+  <section id="sec-plan" class="sec" hidden>
+    <div class="sum" id="planSummary"></div>
+    <div class="legend"><span><i class="lg-or"></i>Events Lyzr hosts</span><span><i></i>Partner, client and publication events</span></div>
+    <div class="boardwrap"><div class="board" id="stageBoard"></div></div>
+    <div class="panel"><div class="phead"><h3>Objectives: why we go and what we expect</h3></div><div class="scroll" id="objList"></div></div>
+    <div class="panel hosted-panel"><div class="phead"><h3>Lyzr-hosted events</h3><a href="#hosted" class="small-link" data-tab="hosted">Suggestions and gaps →</a></div><div class="scroll" id="planHosted"></div></div>
+    <div class="grid2">
+      <div class="panel"><div class="phead"><h3>Marketing campaign asks</h3><button class="btn ghost sm" id="exportPlan" type="button">Export plan CSV</button></div><div class="scroll" id="campList"></div></div>
+      <div class="panel"><div class="phead"><h3>Speakers &amp; panels</h3></div><div class="scroll" id="speakList"></div></div>
+      <div class="panel"><div class="phead"><h3>Sponsorships &amp; booths</h3></div><div class="scroll" id="sponList"></div></div>
+      <div class="panel"><div class="phead"><h3>Side events we host</h3></div><div class="scroll" id="sideList"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="phead"><h3>Who's going where</h3></div><div class="scroll" id="peopleList"></div></div>
+      <div class="panel"><div class="phead"><h3>Recent changes</h3><span class="right" id="backupBtns"></span></div><div class="scroll" id="logList"></div></div>
+    </div>
+  </section>
+
+  <section id="sec-requests" class="sec" hidden></section>
+
+  <section id="sec-hosted" class="sec" hidden>
+    <div class="sumrow"><div class="sum" id="hostedSummary"></div>
+      <div class="tools"><button class="btn" id="newHosted" type="button">+ New Lyzr-hosted event</button><button class="btn ghost" id="exportHosted" type="button">Export CSV</button></div></div>
+    <p class="howto">The goal: at least one event we host, every month, in every region. Orange cells are covered. Click a dashed cell to review that month's suggestion, or pick a month for side events at the big conferences.</p>
+    <div class="covwrap" id="cov"></div>
+    <div class="panel" id="sugBox"></div>
+    <div class="panel"><div class="phead"><h3>All Lyzr-hosted events</h3></div><div class="scroll" id="hostedList"></div></div>
+  </section>
+
+  <section id="sec-media" class="sec" hidden>
+    <div class="sumrow"><div class="sum" id="mediaHead"></div></div>
+    <p class="howto">Newspapers, TV groups and newsletters that run their own conferences and closed-door rooms, by region, with their 2027 events. Click an event to open it. We re-check these every month.</p>
+    <div id="mediaBody"></div>
+    <div class="panel" id="tips"></div>
+  </section>
+
+  <section id="sec-partners" class="sec" hidden>
+    <div class="sumrow"><div class="sum" id="acSummary"></div>
+      <label class="inl">Sort <select id="acSort" class="sel">
+        <option value="tier">GSIs first, then by revenue</option><option value="revenue">Revenue</option><option value="employees">Employees</option>
+        <option value="events">Events mapped</option><option value="planned">Events we plan</option></select></label></div>
+    <div class="pgrid" id="acGrid"></div>
+  </section>
+
+  <section id="sec-guide" class="sec prose" hidden></section>
+</main>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dhead"><div id="dHead"></div><button class="x" id="dClose" type="button" aria-label="Close">✕</button></div>
+  <div class="dtabs" id="dTabs" role="tablist"></div>
+  <div class="dbody" id="dBody"></div>
+  <div class="dfoot" id="dFoot" hidden><span class="muted" id="saveState">Saved</span><span class="right"><button class="btn ghost" id="delBtn" type="button" hidden>Delete</button><button class="btn" id="saveBtn" type="button">Save</button></span></div>
+</aside>
+</div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+publication,region,kind,hosts,events_page,match,last_checked
+The Times of India,India,Newspaper,"TOI Dialogues (pan-India state conclave series), TOI Budget Dialogues",https://timesofindia.indiatimes.com/,^The Times of India,2026-12-17
+TV9 Network,India,TV,What India Thinks Today Summit,https://www.tv9hindi.com/,^TV9,2026-12-17
+"The Times Group (Times of India, Economic Times, ET Edge, Times Network)",India,Newspaper & TV group,"TOI Dialogues (state conclaves), TOI Budget Dialogues, ET NOW Global Business Summit, Times Now Summit, India Economic Conclave, ET Edge AI Summit, ET Edge CIO&Leader (invite-only residential), ET Edge DataCon, GCC Summit, BFSI summits, closed-door AI roundtables",https://et-edge.com/,^(The )?Times (Group|Network)|ET Edge|Economic Times|ET NOW,2026-12-17
+"Network18 (CNBC-TV18, Moneycontrol)",India,TV & digital,"CNBC-TV18 Titans Summit, Moneycontrol Startup Conclave, closed-door AI soirées",https://www.moneycontrol.com/,Network18|Moneycontrol,2026-12-17
+India Today Group,India,TV & magazine,India Today Conclave (Delhi and Mumbai),https://www.indiatoday.in/,India Today,2026-12-17
+"HT Media (Hindustan Times, Mint)",India,Newspaper,HT Leadership Summit; Mint summits,https://www.hindustantimes.com/,^HT Media|^Mint\b,2026-12-17
+Business Standard,India,Newspaper,BFSI Insight Summit,https://www.business-standard.com/,Business Standard,2026-12-17
+NDTV,India,TV,IND.AI Summit,https://www.ndtv.com/,NDTV,2026-12-17
+YourStory,India,Startup media & newsletter,TechSparks,https://events.yourstory.com/,YourStory,2026-12-17
+Inc42,India,Startup media & newsletter,"AI Summit (invite-only), CTO Summit, FAST42",https://inc42.com/irl/,Inc42,2026-12-17
+AIM Media House (Analytics India Magazine),India,AI media & newsletter,"Cypher, MachineCon (India and USA)",https://aimmediahouse.com/,AIM Media,2026-12-17
+People Matters,India,HR media,GCC Talent & Work Summit,https://www.peoplematters.in/,People Matters,2026-12-17
+Khaleej Times,Middle East,Newspaper,"BIT Summit (banking), FutureSec (cyber), KT+150, Global Real Estate Forum, sponsored CXO roundtables (e.g. with Infosys)",https://www.khaleejtimes.com/,^Khaleej Times,2026-12-17
+Gulf Business,Middle East,Business magazine,"Investment Summit, Saudi Summit (Riyadh), Real Estate Summit & Awards, roundtables",https://gulfbusiness.com/section/events,Gulf Business,2026-12-17
+Forbes Middle East,Middle East,Business magazine,"CEO Forum, Top Advisors & Investors Summit, Future Growth Nexus",https://forbesmiddleeastevents.com/,Forbes Middle East,2026-12-17
+Reuters,Global,Newswire,"Reuters NEXT (New York, London, Abu Dhabi Gulf edition)",https://events.reutersevents.com/next/hub,Reuters,2026-12-17
+Bloomberg,Global,News & data,"New Economy Forum, Bloomberg Tech, BNEF Summits",https://events.bloomberglive.com/,Bloomberg,2026-12-17
+Axios,North America,Newsletter-first media,"AI+ Summits (DC, New York, San Francisco), AI Across America city stops",https://www.axios.com/events/ai,Axios,2026-12-17
+Semafor,North America,Newsletter-first media,World Economy Summit,https://www.semafor.com/,Semafor,2026-12-17
+Fortune,North America,Business magazine,"Brainstorm Tech, Brainstorm AI",https://fortune.com/conferences/,Fortune,2026-12-17
+The Wall Street Journal,North America,Newspaper,CIO Network Summit (members only),https://cionetwork.wsj.com/,Wall Street Journal,2026-12-17
+Forbes,North America,Business magazine,CIO Summit,https://www.forbes.com/,^Forbes$,2026-12-17
+TechCrunch,North America,Tech media & newsletter,Disrupt,https://techcrunch.com/events/,TechCrunch,2026-12-17
+MIT Technology Review,North America,Tech magazine,EmTech AI,https://event.technologyreview.com/,MIT Technology Review,2026-12-17
+Financial Times (FT Live) and Sifted,Europe & UK,Newspaper & newsletter,"FT Future of AI, Sifted Summit (plus London side events)",https://live.ft.com/,^Financial Times|^Sifted,2026-12-17
+Economist Impact,Europe & UK,Magazine events arm,"Davos receptions with partners, sector summits",https://impact.economist.com/,Economist,2026-12-17
+BizClik (AI Magazine),Europe & UK,Tech media,AI LIVE London,https://aimagazine.com/,BizClik,2026-12-17
+Tech in Asia,APAC,Tech media & newsletter,Tech in Asia Conference (Singapore),https://www.techinasia.com/events,Tech in Asia,2026-12-17
+e27,APAC,Startup media & newsletter,Echelon Singapore,https://echelon.e27.co/,e27,2026-12-17
+Australian Financial Review (Nine),ANZ,Newspaper & newsletter,"AFR Live: Business Summit, Banking, AI, Super & Wealth, Healthcare, Mining, ESG, Government Services, Asia and Workforce summits",https://www.afr.com/events,^Australian Financial Review,2026-12-17
+The Australian (News Corp),ANZ,Newspaper,Global Food Forum (with the Wall Street Journal),https://www.theaustralian.com.au/,^The Australian,2026-12-17
+Forbes Australia,ANZ,Business magazine,"Business Summit, Women's Summit",https://www.forbes.com.au/events/,^Forbes Australia,2026-12-17
+InnovationAus,ANZ,Tech-policy newsletter,Innovation Papers Live (Canberra),https://www.innovationaus.com/,^InnovationAus,2026-12-17
+"SPH Media (The Business Times, The Straits Times)",APAC,Newspaper group,Asia Future Summit,https://www.businesstimes.com.sg/,^SPH Media,2026-12-17
+Singapore Business Review,APAC,Business magazine,Technology Enterprise Summit and other sector summits,https://sbr.com.sg/,^Singapore Business Review,2026-12-17
+Nikkei,Japan,Newspaper,"Generative AI Summit (GenAI/SUM), Cyber Initiative Tokyo",https://www.nikkei.com/,^Nikkei,2026-12-17

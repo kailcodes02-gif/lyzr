@@ -1,0 +1,14 @@
+{
+  "name": "lyzr-partner-events-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Partner Events 2027: Lyzr GSI and partner event planner with Microsoft sign-in, hosted at lyzr.kailash-gm.com/gsi-events_2027.",
+  "scripts": {
+    "build-data": "node tools/build-data.js",
+    "test": "node --test tests/api.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
