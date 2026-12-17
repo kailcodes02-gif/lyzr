@@ -1636,6 +1636,15 @@
     $('#signin').hidden = false;
     $('#signinMsg').textContent = msg || 'Use your Lyzr Microsoft account.';
     $('#signinBtn').hidden = false; $('#signinBtn').disabled = false;
+    $$('[data-signin]').forEach((b) => { b.hidden = false; });
+  }
+  // The public landing page: the charter in numbers, from the research data.
+  function renderLanding() {
+    $('#lsEvents').textContent = String(D.events.length);
+    $('#lsPartners').textContent = String(D.accounts.length);
+    $('#lsRegions').textContent = String(uniq(D.events.map((e) => e.region)).length);
+    const per = MONTHS.map((m) => D.events.filter((e) => e.month === m).length), max = Math.max(1, ...per);
+    put($('#lsMonths'), per.map((n, i) => h('div', { class: 'lm', title: MONTH_FULL[i] + ': ' + n + ' events' }, h('i', { style: 'height:' + Math.max(6, Math.round(100 * n / max)) + '%' }), h('span', null, MON[i][0]))));
   }
   function renderSync() {
     const s = $('#sync');
@@ -1948,7 +1957,6 @@
   function wire() {
     $('#title').textContent = CFG.title || 'Partner Events 2027';
     $('#subtitle').textContent = CFG.subtitle || '';
-    document.title = CFG.title || 'Partner Events 2027';
     $$('.tab').forEach((a) => a.addEventListener('click', (x) => { x.preventDefault(); setTab(a.dataset.tab); }));
     window.addEventListener('hashchange', () => { if (S.ready) setTab(location.hash.slice(1)); });
     let t; $('#q').addEventListener('input', (x) => { clearTimeout(t); t = setTimeout(() => { F.q = x.target.value.trim(); changed(); }, 200); });
@@ -1988,7 +1996,7 @@
   let started = false;
   async function start() {
     if (started) return;
-    $('#signinBtn').hidden = true; $('#signinMsg').textContent = 'Loading the plan…';
+    $('#signinBtn').hidden = true; $$('[data-signin]').forEach((b) => { b.hidden = true; }); $('#signinMsg').textContent = 'Loading the charter…';
     try { await Store.bootstrap(); }
     catch (e) {
       if (e.status === 401) { showSignIn(e.message); return; }
@@ -1998,6 +2006,7 @@
     }
     started = true;
     $('#signin').hidden = true; $('#app').hidden = false;
+    document.title = CFG.title || 'Partner Events 2027';
     renderFilterBar();
     const u = new URLSearchParams(location.search).get('u');
     if (u) { history.replaceState(null, '', location.pathname + '#team/' + u); }
@@ -2007,7 +2016,8 @@
   async function boot() {
     if (window.__msalBridging) return; // this page is the sign-in popup handing back to the main window
     if (!D) { document.body.textContent = 'data/data.js is missing. Run: node tools/build-data.js'; return; }
-    wire();
+    wire(); renderLanding();
+    $$('[data-signin]').forEach((b) => b.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); $('#signinBtn').click(); }));
     try {
       const signedIn = await Auth.init();
       if (signedIn) await start(); else showSignIn();

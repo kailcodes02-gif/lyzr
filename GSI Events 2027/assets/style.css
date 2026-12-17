@@ -548,3 +548,57 @@ h4.sub{font-size:12.5px;color:var(--muted);font-weight:500;margin:14px 0 6px}
   .hero .tools{width:100%}.hero .tools .btn{flex:1}
 }
 .cf b{display:block}.cf b::first-letter{text-transform:uppercase}
+
+/* ---------- v6 · landing: Lyzr Events Charter 2027 ---------- */
+.signin{display:block;overflow-y:auto;padding:0;background:var(--bg)}
+.lwrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.lhead{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.lrow{display:flex;align-items:center;gap:14px;height:60px}
+.lrow .logo{width:96px;height:17px}
+.lkick{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
+.lsign{margin-left:auto}
+.lhero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding:64px 0 48px;position:relative}
+.lhero::after{content:"";position:absolute;right:-80px;top:10px;width:560px;height:340px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 34'%3E%3Cpath fill='%23FE4B1E' fill-opacity='.07' d='M55 21L47.6 34H2.9L55 21Z'/%3E%3Cpath fill='%23FE4B1E' fill-opacity='.07' d='M43.9 9.2L40.4 20.9L2.4 31.9L43.9 9.2Z'/%3E%3Cpath fill='%23FE4B1E' fill-opacity='.07' d='M34.1 10.6L34.1 0C33.1 5.5 29.8 9.7 20.9 18.6L34.1 10.6Z'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;z-index:0}
+.lhero>*{position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or-ink);margin:0 0 14px}
+.lcopy h1{font-size:50px;line-height:1.05;letter-spacing:-.03em;max-width:12em}
+.lcopy .lede{font-size:18px;line-height:1.55;color:var(--soft);margin:18px 0 0;max-width:34em}
+.lcta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:28px}
+.lcta .btn.ms{height:48px;padding:0 22px;font-size:15.5px}
+.lstats{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.lnums{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.lnums b{display:block;font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+.lnums span{font-size:13px;color:var(--muted)}
+.lmonths{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:86px;align-items:end;margin-top:22px;padding-top:16px;border-top:1px solid var(--line2)}
+.lm{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.lm i{display:block;width:100%;background:var(--navy);border-radius:3px 3px 0 0;opacity:.85}
+.lm:nth-child(odd) i{opacity:.65}
+.lm span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.lstats .small{margin-top:8px}
+.lpillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:8px 0 40px}
+.lpillars>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.lpillars .ln{font-family:var(--mono);font-size:12px;color:var(--orange)}
+.lpillars h3{font-size:17px;margin:8px 0 6px}
+.lpillars p{margin:0;font-size:14px;line-height:1.55;color:var(--soft)}
+.lhow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 28px;margin-bottom:28px}
+.lhow h2{font-size:22px;margin-bottom:12px}
+.lhow ol{margin:0 0 20px;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.lhow li{color:var(--soft);line-height:1.55;font-size:14.5px}
+.lhow li b{color:var(--ink);font-weight:500}
+.lhow .btn.ms{height:44px}
+.lfoot{padding:8px 24px 32px}
+@media (max-width:900px){
+  .lhero{grid-template-columns:1fr;padding:40px 0 32px;gap:28px}
+  .lcopy h1{font-size:36px}
+  .lpillars{grid-template-columns:1fr 1fr}
+  .lhow ol{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .lwrap{padding:0 16px}
+  .lkick{display:none}
+  .lcopy h1{font-size:31px}
+  .lcopy .lede{font-size:16px}
+  .lpillars{grid-template-columns:1fr}
+  .lhero::after{width:320px;right:-120px}
+  .lhow{padding:20px}
+}
