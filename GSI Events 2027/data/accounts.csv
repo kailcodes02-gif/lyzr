@@ -1,0 +1,146 @@
+account_id,account,tier,segment,home_region,hq,revenue_usd_b,employees,lyzr_owner,list_source,note,events_mapped,high_score_events,top_score,sourced_events
+A001,Accenture,1 GSI,GSI,Global,"Dublin, Ireland",69.7,779000,Praveen / Bharath,Primary target list + ABM list (Clay export),,59,12,93,15
+A002,TCS,1 GSI,GSI (India),Global,"Mumbai, India",30.2,607000,Kaushik,Primary target list,,43,9,90,15
+A003,NTT DATA,1 GSI,GSI (Japan),Global,"Tokyo, Japan",30.0,193000,Kaushik,Primary target list,,8,4,92,4
+A004,Capgemini,1 GSI,GSI (Europe),Global,"Paris, France",24.0,340000,Anju,Primary target list,,16,7,87,9
+A005,Fujitsu,1 GSI,GSI (Japan),Global,"Tokyo, Japan",23.0,113000,Bharath,Primary target list,,5,0,71,0
+A006,NEC Corporation,1 GSI,GSI (Japan),Japan,"Tokyo, Japan",23.0,105000,Bharath,Primary target list,,5,3,92,3
+A007,Cognizant (CTS),1 GSI,GSI,Global,"Teaneck, USA",20.5,340000,Kaushik,Primary target list,,22,5,87,15
+A008,Infosys,1 GSI,GSI (India),Global,"Bengaluru, India",19.3,320000,Kaushik,Primary target list,,57,15,87,30
+A009,Hitachi (Digital Services / Vantara),1 GSI,GSI (Japan),Global,"Tokyo, Japan",16.0,270000,Bharath,Primary target list,"Revenue = Hitachi Digital segment, approx.",4,3,92,4
+A010,HCLTech,1 GSI,GSI (India),Global,"Noida, India",14.0,223000,Kaushik,Primary target list,,26,7,87,10
+A011,DXC Technology,1 GSI,GSI,Global,"Ashburn, USA",12.9,120000,Kaushik,Primary target list,,5,4,87,3
+A012,CGI,1 GSI,GSI,Global,"Montreal, Canada",11.6,94000,Kaushik,Primary target list,,5,4,90,4
+A013,Wipro,1 GSI,GSI (India),Global,"Bengaluru, India",10.5,233000,Kaushik,Primary target list,,23,8,87,10
+A014,Atos (incl. Eviden),1 GSI,GSI (Europe),Global,"Bezons, France",9.0,70000,Kaushik,Primary target list + ABM list (Clay export),,5,3,87,3
+A015,Tech Mahindra,1 GSI,GSI (India),Global,"Pune, India",6.3,150000,Kaushik,Primary target list,,13,6,93,7
+A016,LTM (LTIMindtree),1 GSI,GSI (India),Global,"Mumbai, India",4.5,84000,Kaushik,Primary target list,Rebranded to LTM Feb 2026.,8,4,87,5
+A017,Avanade,1 GSI,GSI (Microsoft),Global,"Seattle, USA",4.0,60000,Anju,Primary target list,,5,3,90,3
+A020,McKinsey & Company,2 MBB,MBB,Global,"New York, USA",16.0,45000,Pooja,Primary target list,,6,2,81,4
+A021,BCG (incl. BCG X),2 MBB,MBB,Global,"Boston, USA",13.5,33000,Pooja,Primary target list + ABM list (Clay export),,5,3,87,3
+A022,Bain & Company,2 MBB,MBB,Global,"Boston, USA",6.5,19000,Pooja,Primary target list,,3,1,81,2
+A030,Deloitte,3 Big 4,Big 4,Global,"London, UK",70.5,470000,Pooja,Primary target list,,24,8,90,9
+A031,PwC,3 Big 4,Big 4,Global,"London, UK",56.9,370000,Pooja,Primary target list,,19,6,87,9
+A032,EY,3 Big 4,Big 4,Global,"London, UK",53.2,400000,Pooja,Primary target list,,10,3,87,6
+A033,KPMG,3 Big 4,Big 4,Global,"Amstelveen, NL",38.4,275000,Pooja,Primary target list,,15,8,87,12
+A040,Booz Allen Hamilton,4 Tier-2 consulting,Tier-2 consulting (gov/defence),North America,"McLean, USA",12.0,35000,Pooja,Primary target list,,4,0,74,0
+A041,Alvarez & Marsal,4 Tier-2 consulting,Tier-2 consulting,Global,"New York, USA",4.0,15000,Pooja (suggested),ABM list (Clay export),,3,0,71,0
+A042,Oliver Wyman,4 Tier-2 consulting,Tier-2 consulting,Global,"New York, USA",3.5,7000,Pooja,Primary target list,,3,0,66,0
+A043,Publicis Sapient,4 Tier-2 consulting,Digital consulting,Global,"Boston, USA",3.0,20000,Pooja,Primary target list,,4,2,75,0
+A044,BDO Digital,4 Tier-2 consulting,Accounting-led consulting,North America,"Chicago, USA",3.0,12000,Pooja (suggested),ABM list (Clay export),,3,0,63,0
+A045,Baker Tilly Digital,4 Tier-2 consulting,Accounting-led consulting,North America,"Chicago, USA",3.0,11000,Pooja (suggested),ABM list (Clay export),,3,0,63,0
+A046,Protiviti,4 Tier-2 consulting,Risk & tech consulting,Global,"Menlo Park, USA",2.4,11000,Pooja,Primary target list,,3,0,72,0
+A047,Kearney,4 Tier-2 consulting,Tier-2 consulting,Global,"Chicago, USA",2.3,6000,Pooja,Primary target list,,4,0,69,0
+A048,AlixPartners,4 Tier-2 consulting,Tier-2 consulting,Global,"New York, USA",2.0,4000,Pooja,Primary target list + ABM list (Clay export),,3,0,66,0
+A049,BearingPoint,4 Tier-2 consulting,Tier-2 consulting (Europe),Europe & UK,"Amsterdam, NL",1.2,11000,Pooja,Primary target list + ABM list (Clay export),,3,0,69,0
+A050,Roland Berger,4 Tier-2 consulting,Tier-2 consulting (Europe),Europe & UK,"Munich, Germany",1.1,3500,Pooja,Primary target list,,4,0,69,0
+A051,PA Consulting,4 Tier-2 consulting,Tier-2 consulting (UK),Europe & UK,"London, UK",1.1,4000,Pooja,Primary target list,,3,0,72,0
+A052,L.E.K. Consulting,4 Tier-2 consulting,Tier-2 consulting,Global,"Boston, USA",1.0,2000,Pooja,Primary target list,,3,0,66,0
+A053,Capco,4 Tier-2 consulting,FS consulting,Global,"London, UK",1.0,6000,Pooja,Primary target list,,4,0,72,0
+A054,Thoughtworks,4 Tier-2 consulting,Digital engineering,Global,"Chicago, USA",1.0,10000,Pooja,Primary target list,,3,0,69,0
+A055,Perficient,4 Tier-2 consulting,Digital consulting,North America,"St. Louis, USA",0.9,7000,Pooja,Primary target list,,3,1,75,0
+A056,Valtech,4 Tier-2 consulting,Digital consulting,Europe & UK,"London, UK",0.9,6000,Pooja,Primary target list,,4,0,69,0
+A057,Arthur D. Little,4 Tier-2 consulting,Tier-2 consulting,Global,"Brussels, Belgium",0.83,2400,Pooja,Primary target list + ABM list (Clay export),,3,0,72,0
+A058,Simon-Kucher,4 Tier-2 consulting,Pricing & growth consulting,Europe & UK,"Bonn, Germany",0.65,2000,Pooja,Primary target list,,4,0,66,0
+A059,West Monroe,4 Tier-2 consulting,Tier-2 consulting,North America,"Chicago, USA",0.6,3000,Pooja,Primary target list,,3,0,66,0
+A060,Ankura,4 Tier-2 consulting,Advisory,North America,"New York, USA",0.46,2200,Pooja (suggested),ABM list (Clay export),,3,0,66,0
+A061,OC&C Strategy Consultants,4 Tier-2 consulting,Tier-2 consulting,Europe & UK,"London, UK",0.3,1000,Pooja,Primary target list,,3,0,69,0
+A062,Credera,4 Tier-2 consulting,Digital consulting,North America,"Dallas, USA",0.3,2500,Pooja,Primary target list,,3,0,69,0
+A063,BRG,4 Tier-2 consulting,Advisory,North America,"Washington DC, USA",0.24,2500,Pooja (suggested),ABM list (Clay export),,3,0,63,0
+A070,EPAM Systems,5 SI (global/India),Digital engineering,Global,"Newtown, USA",5.0,55000,Kaushik / Pooja,Primary target list,Owner listed twice in target list.,9,6,92,6
+A071,Genpact,5 SI (global/India),BPS + AI,Global,"New York, USA",4.8,125000,Bharath,Primary target list,,7,1,81,1
+A072,Amdocs,5 SI (global/India),Telco software & services,Global,"Chesterfield, USA",4.5,27000,(unassigned),ABM list (Clay export),,3,2,78,0
+A073,Alten (incl. Alten Spain/Italy),5 SI (global/India),ER&D,Europe & UK,"Paris, France",4.8,58000,(unassigned),ABM list (Clay export),,3,0,72,0
+A074,Asseco,5 SI (global/India),Software & SI (CEE),Europe & UK,"Rzeszow, Poland",4.66,34000,(unassigned),ABM list (Clay export),,3,0,63,0
+A075,AHEAD,5 SI (global/India),Cloud SI,North America,"Chicago, USA",3.7,4300,(unassigned),ABM list (Clay export),,3,0,72,0
+A076,UST,5 SI (global/India),Digital transformation,Global,"Aliso Viejo, USA",2.5,30000,Kaushik,Primary target list,,4,3,90,3
+A077,Apex Systems,5 SI (global/India),IT services,North America,"Glen Allen, USA",2.2,14000,(unassigned),ABM list (Clay export),,3,0,63,0
+A078,Almaviva,5 SI (global/India),IT services (Italy),Europe & UK,"Rome, Italy",2.1,42000,(unassigned),ABM list (Clay export),,3,0,63,0
+A079,EXL,5 SI (global/India),Analytics & BPS,Global,"New York, USA",2.0,60000,Pooja,Primary target list,,6,2,87,3
+A080,Trace3,5 SI (global/India),Solution provider,North America,"Irvine, USA",1.5,1500,Bharath,Primary target list,,3,0,72,0
+A081,Virtusa,5 SI (global/India),Digital engineering,Global,"Southborough, USA",1.5,30000,Kaushik,Primary target list,,5,4,87,4
+A082,Persistent Systems (PSL),5 SI (global/India),Digital engineering (India),Global,"Pune, India",1.4,24000,Kaushik,Primary target list,,6,3,87,3
+A083,Sonata Software,5 SI (global/India),Microsoft-focused SI (India),Global,"Bengaluru, India",1.2,6500,Bharath,Primary target list,,4,1,75,0
+A084,Brillio,5 SI (global/India),Digital & data,North America,"Coppell, USA",1.0,6000,(unassigned),ABM list (Clay export),,3,0,69,0
+A085,Cyient,5 SI (global/India),ER&D (India),Global,"Hyderabad, India",0.85,15000,Bharath,Primary target list,,4,0,72,0
+A086,Ayesa,5 SI (global/India),Engineering & IT (Spain),Europe & UK,"Seville, Spain",0.83,12000,(unassigned),ABM list (Clay export),,3,0,63,0
+A087,Birlasoft,5 SI (global/India),Oracle/SAP-led SI (India),Global,"Noida, India",0.56,12000,Bharath,Primary target list + ABM list (Clay export),,3,2,87,2
+A088,Accion Labs,5 SI (global/India),Product engineering,Global,"Pittsburgh, USA",0.45,4200,Bharath,Primary target list + ABM list (Clay export),,3,0,71,0
+A089,Grid Dynamics,5 SI (global/India),Digital engineering,North America,"San Ramon, USA",0.42,4800,Bharath,Primary target list,,4,2,87,3
+A090,Impetus,5 SI (global/India),Data & AI engineering,North America,"Los Gatos, USA",0.3,3000,Anju,Primary target list,,3,3,89,3
+A091,Happiest Minds,5 SI (global/India),Digital (India),India,"Bengaluru, India",0.25,6500,Bharath,Primary target list,,4,0,69,0
+A092,Denave,5 SI (global/India),Sales & GTM services,India,"Noida, India",0.1,3000,Bharath,Primary target list,,3,0,66,0
+A100,NRI (Nomura Research Institute),6 Regional SI,Japan,Japan,"Tokyo, Japan",5.0,17000,Bharath,Primary target list,,4,0,71,0
+A101,ITOCHU Techno-Solutions (CTC),6 Regional SI,Japan,Japan,"Tokyo, Japan",4.3,10000,Bharath,Primary target list,,4,0,71,0
+A102,SCSK Corporation,6 Regional SI,Japan,Japan,"Tokyo, Japan",3.7,16000,Bharath,Primary target list,,4,0,71,0
+A103,TIS Inc.,6 Regional SI,Japan,Japan,"Tokyo, Japan",3.7,22000,Bharath,Primary target list,,4,0,71,0
+A104,NS Solutions (Nippon Steel),6 Regional SI,Japan,Japan,"Tokyo, Japan",2.3,8000,Bharath,Primary target list,,4,0,71,0
+A105,ABeam Consulting,6 Regional SI,Japan,Japan,"Tokyo, Japan",1.07,9000,Bharath,Primary target list + ABM list (Clay export),,3,0,68,0
+A110,ST Engineering (Info-Software),6 Regional SI,Singapore,APAC,Singapore,8.0,25000,Bharath,Primary target list,Revenue = group.,6,0,71,0
+A111,FPT Software,6 Regional SI,Vietnam,APAC,"Hanoi, Vietnam",2.6,80000,Bharath,Primary target list,Revenue = FPT group.,5,2,90,3
+A112,NCS Group (Singtel),6 Regional SI,Singapore,APAC,Singapore,2.2,13000,Bharath,Primary target list,,5,0,71,0
+A113,Metrodata Electronics,6 Regional SI,Indonesia,APAC,"Jakarta, Indonesia",1.4,2000,Bharath,Primary target list,,3,0,71,0
+A114,Synapxe,6 Regional SI,Singapore (health),APAC,Singapore,1.0,3000,Bharath,Primary target list,,3,0,69,0
+A115,Viettel Solutions,6 Regional SI,Vietnam,APAC,"Hanoi, Vietnam",1.0,3000,Bharath,Primary target list,,3,0,69,0
+A116,Lintasarta,6 Regional SI,Indonesia,APAC,"Jakarta, Indonesia",0.4,2000,Bharath,Primary target list,,3,0,71,0
+A117,Multipolar Technology,6 Regional SI,Indonesia,APAC,"Jakarta, Indonesia",0.3,1500,Bharath,Primary target list,,3,0,71,0
+A118,Sigma Cipta Caraka (Telkomsigma),6 Regional SI,Indonesia,APAC,"Jakarta, Indonesia",0.3,4000,Bharath,Primary target list,,3,0,71,0
+A119,CMC Technology & Solution,6 Regional SI,Vietnam,APAC,"Hanoi, Vietnam",0.3,4000,Bharath,Primary target list,,3,0,69,0
+A120,NashTech,6 Regional SI,Vietnam,APAC,"Hanoi, Vietnam",0.15,4000,Bharath / Pooja,Primary target list,Owner listed twice in target list.,3,0,69,0
+A121,Mitra Integrasi Informatika,6 Regional SI,Indonesia,APAC,"Jakarta, Indonesia",0.15,800,Bharath,Primary target list,,3,0,71,0
+A122,Azentio Software,6 Regional SI,Singapore (BFSI software),APAC,Singapore,0.1,2000,Bharath,Primary target list,,4,0,72,0
+A123,Crimson Logic,6 Regional SI,Singapore (gov-tech),APAC,Singapore,0.1,1000,Bharath,Primary target list,,5,0,71,0
+A124,TMA Solutions,6 Regional SI,Vietnam,APAC,"Ho Chi Minh City, Vietnam",0.1,4000,Bharath,Primary target list,,3,0,69,0
+A125,KMS Technology,6 Regional SI,Vietnam,APAC,"Ho Chi Minh City, Vietnam",0.1,2000,Bharath,Primary target list,,3,0,69,0
+A126,Rikkeisoft,6 Regional SI,Vietnam,APAC,"Hanoi, Vietnam",0.05,2000,Bharath,Primary target list,,3,0,69,0
+A127,Optimum Solutions,6 Regional SI,Singapore,APAC,Singapore,0.05,800,Bharath,Primary target list,,5,0,71,0
+A128,Sotatek,6 Regional SI,Vietnam,APAC,"Hanoi, Vietnam",0.03,1000,Bharath / Pooja,Primary target list,,3,0,69,0
+A129,Percept Solutions,6 Regional SI,Singapore,APAC,Singapore,0.02,300,Bharath,Primary target list,,5,0,71,0
+A130,IT Can,6 Regional SI,Singapore,APAC,Singapore,0.01,200,Bharath,Primary target list,,5,0,71,0
+A140,Spark New Zealand,6 Regional SI,ANZ,ANZ,"Auckland, NZ",2.3,5000,Bharath,Primary target list,,3,0,74,0
+A141,Datacom,6 Regional SI,ANZ,ANZ,"Auckland, NZ",0.85,6000,Bharath,Primary target list,,3,0,74,0
+A142,Telstra Purple,6 Regional SI,ANZ,ANZ,"Melbourne, Australia",0.6,3000,Bharath,Primary target list,,3,0,74,0
+A143,Data#3,6 Regional SI,ANZ,ANZ,"Brisbane, Australia",0.55,1500,Bharath,Primary target list,,3,0,74,0
+A144,Mantel Group,6 Regional SI,ANZ,ANZ,"Melbourne, Australia",0.35,1600,Bharath,Primary target list,,3,0,74,0
+A145,Kinetic IT,6 Regional SI,ANZ,ANZ,"Perth, Australia",0.2,1000,Bharath,Primary target list,,3,0,74,0
+A146,Brennan IT,6 Regional SI,ANZ,ANZ,"Sydney, Australia",0.1,500,Bharath,Primary target list,,3,0,74,0
+A147,Fusion5,6 Regional SI,ANZ,ANZ,"Auckland, NZ",0.1,700,Bharath,Primary target list,,3,0,74,0
+A148,Attura,6 Regional SI,ANZ,ANZ,"Sydney, Australia",0.05,200,Bharath,Primary target list,,3,0,74,0
+A160,Solutions by stc,6 Regional SI,Gulf (KSA),Middle East,"Riyadh, KSA",3.0,4000,Anju (Gulf),Added: ecosystem / Gulf,Not in ABM list; suggested Gulf SI.,7,1,84,0
+A161,e& enterprise,6 Regional SI,Gulf (UAE),Middle East,"Abu Dhabi, UAE",2.5,4000,Anju (Gulf),Added: ecosystem / Gulf,Not in ABM list; suggested Gulf SI.,7,1,81,0
+A162,Gulf Business Machines (GBM),6 Regional SI,Gulf (UAE),Middle East,"Dubai, UAE",1.0,1500,Anju (Gulf),Added: ecosystem / Gulf,Seen co-hosting IDC/IBM Dubai events.,5,1,78,1
+A163,Alpha Data,6 Regional SI,Gulf (UAE),Middle East,"Abu Dhabi, UAE",0.68,1700,Anju (Gulf),ABM list (Clay export),,3,0,72,0
+A164,Injazat,6 Regional SI,Gulf (UAE),Middle East,"Abu Dhabi, UAE",0.5,1500,Anju (Gulf),Added: ecosystem / Gulf,Not in ABM list; suggested Gulf SI.,4,0,72,0
+A165,2P Perfect Presentation,6 Regional SI,Gulf (KSA),Middle East,"Riyadh, KSA",0.33,4300,Anju (Gulf),ABM list (Clay export),,3,0,72,0
+A166,Help AG (e& cyber),6 Regional SI,Gulf (cyber),Middle East,"Dubai, UAE",0.2,600,Anju (Gulf),Added: ecosystem / Gulf,Not in ABM list; suggested.,2,2,75,0
+A167,BTC Networks,6 Regional SI,Gulf (KSA),Middle East,"Jeddah, KSA",,3400,Anju (Gulf),ABM list (Clay export),,2,0,69,0
+A168,AlJammaz Technologies,6 Regional SI,Gulf (KSA),Middle East,"Riyadh, KSA",,350,Anju (Gulf),ABM list (Clay export),,2,0,69,0
+A169,Al-Khaleej Computers (ITQAN),6 Regional SI,Gulf (UAE),Middle East,"Abu Dhabi, UAE",,230,Anju (Gulf),ABM list (Clay export),,2,0,66,0
+A180,Microsoft,7 Hyperscaler,Hyperscaler,Global,"Redmond, USA",282.0,228000,Anushka / Ram,Added: ecosystem / Gulf,,6,6,92,6
+A181,AWS,7 Hyperscaler,Hyperscaler,Global,"Seattle, USA",108.0,130000,Anushka / Ram,Added: ecosystem / Gulf,,10,10,92,10
+A182,Oracle,7 Hyperscaler,Hyperscaler,Global,"Austin, USA",57.0,162000,Anushka / Ram,Added: ecosystem / Gulf,,6,6,95,6
+A183,Google Cloud,7 Hyperscaler,Hyperscaler,Global,"Sunnyvale, USA",50.0,40000,Anushka / Ram,Added: ecosystem / Gulf,,5,5,92,5
+A184,Alibaba Cloud,7 Hyperscaler,Hyperscaler,APAC,"Hangzhou, China",22.9,124000,Anushka / Ram,ABM list (Clay export),,3,1,90,1
+A190,NVIDIA,8 Platform ecosystem,AI platform,Global,"Santa Clara, USA",165.0,36000,Anushka / Ram,Added: ecosystem / Gulf,,3,1,93,1
+A191,Salesforce,8 Platform ecosystem,Platform,Global,"San Francisco, USA",38.0,76000,Anushka / Ram,Added: ecosystem / Gulf,,3,3,92,3
+A192,SAP,8 Platform ecosystem,Platform,Global,"Walldorf, Germany",38.0,108000,Anushka / Ram,Added: ecosystem / Gulf,,4,4,90,4
+A193,ServiceNow,8 Platform ecosystem,Platform,Global,"Santa Clara, USA",12.5,26000,Anushka / Ram,Added: ecosystem / Gulf,,2,1,93,1
+A194,Databricks,8 Platform ecosystem,Data platform,Global,"San Francisco, USA",4.8,9000,Anushka / Ram,Added: ecosystem / Gulf,"Revenue = run-rate, approx.",2,1,93,1
+A195,Snowflake,8 Platform ecosystem,Data platform,Global,"Bozeman, USA",4.3,8000,Anushka / Ram,Added: ecosystem / Gulf,,2,1,93,1
+A200,Gartner (incl. Evanta),9 Analyst & advisor,Analyst,Global,"Stamford, USA",6.4,21000,Pranamya (AR),Added: ecosystem / Gulf,,9,7,90,9
+A201,Forrester,9 Analyst & advisor,Analyst,Global,"Cambridge, USA",0.4,1600,Pranamya (AR),Added: ecosystem / Gulf,,4,4,93,4
+A202,IDC (META),9 Analyst & advisor,Analyst,Global,"Needham, USA",0.4,1100,Pranamya (AR),Added: ecosystem / Gulf,,3,3,78,3
+A203,ISG,9 Analyst & advisor,Sourcing advisor,Global,"Stamford, USA",0.25,1300,Pranamya (AR),Added: ecosystem / Gulf,,1,1,90,1
+A204,G2,9 Analyst & advisor,Peer review platform,Global,"Chicago, USA",0.25,1000,Pranamya (AR),Added: ecosystem / Gulf,No public flagship event found for 2027.,0,0,0,0
+A205,Everest Group,9 Analyst & advisor,Analyst,Global,"Dallas, USA",0.05,600,Pranamya (AR),Added: ecosystem / Gulf,,3,3,90,3
+A206,Zinnov,9 Analyst & advisor,Analyst (GCC / ER&D),India,"Bengaluru, India",0.02,300,Pranamya (AR),Added: ecosystem / Gulf,,1,1,84,1
+A207,Omdia / Canalys,9 Analyst & advisor,Channel analyst,Global,"London, UK",,,Pranamya (AR),Added: ecosystem / Gulf,,3,3,84,3
+A210,Khaleej Times,10 Publication & community,Publication (UAE),Middle East,"Dubai, UAE",,,Pranamya (comms),Added: ecosystem / Gulf,,4,1,78,4
+A211,Gulf Business,10 Publication & community,Publication (UAE),Middle East,"Dubai, UAE",,,Pranamya (comms),Added: ecosystem / Gulf,,4,2,90,4
+A212,Economic Times / ET Edge (Times Group),10 Publication & community,Publication (India),India,"Mumbai, India",,,Pranamya (comms),Added: ecosystem / Gulf,,9,1,78,9
+A213,Network18 (CNBC-TV18),10 Publication & community,Publication (India),India,"Mumbai, India",,,Pranamya (comms),Added: ecosystem / Gulf,,3,0,72,3
+A214,Fortune,10 Publication & community,Publication (US),North America,"New York, USA",,,Pranamya (comms),Added: ecosystem / Gulf,,2,0,72,2
+A215,Semafor,10 Publication & community,Publication (US),North America,"New York, USA",,,Pranamya (comms),Added: ecosystem / Gulf,,1,0,72,1
+A216,Economist Impact,10 Publication & community,Publication (UK),Europe & UK,"London, UK",,,Pranamya (comms),Added: ecosystem / Gulf,,2,0,72,2
+A217,People Matters,10 Publication & community,Publication (India HR),India,"Gurugram, India",,,Pranamya (comms),Added: ecosystem / Gulf,,2,1,93,1
+A218,Nasscom,10 Publication & community,Industry body (India),India,"New Delhi, India",,,Kailash / Rohit,Added: ecosystem / Gulf,,2,2,90,2

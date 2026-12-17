@@ -1,0 +1,4 @@
+store/
+node_modules/
+.git/
+*.zip

@@ -24,3 +24,8 @@
 /prototype-infosys/*  /prototype-infosys/:splat      200
 
 
+
+# Partner Events 2027 -> "GSI Events 2027" folder (Microsoft sign-in redirect URI: /gsi-events_2027/)
+/gsi-events_2027    /gsi-events_2027/                 301
+/gsi-events_2027/   /GSI%20Events%202027/index.html   200
+/gsi-events_2027/*  /GSI%20Events%202027/:splat       200
