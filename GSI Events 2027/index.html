@@ -85,22 +85,25 @@
   <footer class="lwrap lfoot muted small">Lyzr internal · for the Lyzr team only · sign in with your @lyzr.com Microsoft account</footer>
 </div>
 <script>
-  // MSAL 5: when this page opens inside the sign-in popup with the answer in the URL,
-  // pass it back to the main window and stop here.
+  // MSAL 5: when Microsoft sends the sign-in answer back to this page (inside the popup),
+  // hand it to the main window and stop here. Do not test window.opener: Microsoft's
+  // sign-in pages cut the popup's link to its opener, so it is null by now. The bridge
+  // reads the popup/redirect type from the "state" value itself.
   window.__msalBridging = false;
   (function () {
-    var hasResponse = /[#?&](code|error)=/.test(location.hash + location.search);
-    var inPopup = !!window.opener || window.parent !== window;
-    if (hasResponse && inPopup) {
-      window.__msalBridging = true;
-      document.getElementById('signinMsg').textContent = 'Finishing sign-in…';
-      if (!window.msalRedirectBridge) { document.getElementById('signinMsg').textContent = 'Sign-in relay failed to load. Close this window and try again.'; return; }
-      msalRedirectBridge.broadcastResponseToMainFrame().catch(function (e) {
-        document.getElementById('signinMsg').textContent = 'Sign-in relay failed: ' + ((e && (e.errorCode || e.message)) || e) + '. Close this window and try again.';
-      });
-    } else if (hasResponse) {
-      history.replaceState(null, '', location.pathname);
-    }
+    var url = location.hash + location.search;
+    var hasResponse = /[#?&]state=/.test(url) && /[#?&](code|error)=/.test(url);
+    if (!hasResponse) return;
+    window.__msalBridging = true;
+    var msg = document.getElementById('signinMsg');
+    msg.textContent = 'Finishing sign-in…';
+    if (!window.msalRedirectBridge) { msg.textContent = 'Sign-in relay failed to load. Close this window and try again.'; return; }
+    msalRedirectBridge.broadcastResponseToMainFrame().then(function () {
+      msg.textContent = 'Signed in. You can close this window.';
+      setTimeout(function () { try { window.close(); } catch (e) { /* the main window closes it */ } }, 300);
+    }).catch(function (e) {
+      msg.textContent = 'Sign-in relay failed: ' + ((e && (e.errorCode || e.message)) || e) + '. Close this window and try again.';
+    });
   })();
 </script>
 
