@@ -100,13 +100,27 @@
         auth: { clientId: CFG.msClientId, authority: 'https://login.microsoftonline.com/' + CFG.msTenantId, redirectUri: location.origin + BASE, postLogoutRedirectUri: location.origin + BASE },
         cache: { cacheLocation: 'localStorage' }
       });
+      // A fresh page is never in the middle of a sign-in: drop a flag left by a popup that was
+      // closed early or a reload during sign-in (otherwise MSAL says interaction_in_progress forever).
+      this.clearStuck();
       await this.app.initialize();
+      try { await this.app.handleRedirectPromise(); } catch (e) { /* no redirect response on this page */ }
       this.account = this.app.getAllAccounts()[0] || null;
       if (this.account) this.app.setActiveAccount(this.account);
       return !!this.account;
     },
+    clearStuck() {
+      for (const st of [window.sessionStorage, window.localStorage]) {
+        try { for (const k of Object.keys(st)) if (k.includes('interaction.status')) st.removeItem(k); } catch (e) { /* storage blocked */ }
+      }
+    },
+    // Run a popup; if MSAL thinks an old one is still open, clear that and try once more.
+    async popup(fn) {
+      try { return await fn(); }
+      catch (e) { if (e && e.errorCode === 'interaction_in_progress') { this.clearStuck(); return await fn(); } throw e; }
+    },
     async signIn() {
-      const res = await this.app.loginPopup({ scopes: LOGIN_SCOPES, prompt: 'select_account' });
+      const res = await this.popup(() => this.app.loginPopup({ scopes: LOGIN_SCOPES, prompt: 'select_account' }));
       this.account = res.account; this.app.setActiveAccount(res.account);
     },
     async token(scopes = LOGIN_SCOPES, interactive = true) {
@@ -115,7 +129,7 @@
       try { return (await this.app.acquireTokenSilent({ account: this.account, scopes })).accessToken; }
       catch (e) {
         if (!interactive) throw e;
-        const res = await this.app.acquireTokenPopup({ account: this.account, scopes });
+        const res = await this.popup(() => this.app.acquireTokenPopup({ account: this.account, scopes }));
         return res.accessToken;
       }
     },
@@ -1638,6 +1652,18 @@
     $('#signinBtn').hidden = false; $('#signinBtn').disabled = false;
     $$('[data-signin]').forEach((b) => { b.hidden = false; });
   }
+  // Turn an MSAL error into something a person can act on.
+  function signInError(e) {
+    const code = String((e && e.errorCode) || ''), msg = String((e && (e.errorMessage || e.message)) || e || '');
+    const aad = (msg.match(/AADSTS\d+/) || [''])[0];
+    if (aad === 'AADSTS50011') return 'Microsoft does not know this page yet (AADSTS50011). An Entra admin needs to add ' + location.origin + BASE + ' as a single-page-app redirect URI on the "Lyzr MS UI" app.';
+    if (aad === 'AADSTS50020') return 'That account is not in the Lyzr Microsoft directory. Sign in with your @lyzr.com account.';
+    if (aad === 'AADSTS65001' || /consent/i.test(msg)) return 'Your organisation needs to approve this app first: an Entra admin can grant consent for "Lyzr MS UI".';
+    if (code === 'popup_window_error' || code === 'empty_window_error') return 'The browser blocked the Microsoft window. Allow popups for this site, then try again.';
+    if (code === 'user_cancelled') return 'The Microsoft window closed before sign-in finished. If it showed an error code, send it to Kailash; otherwise try again.';
+    if (code === 'interaction_in_progress') return 'A previous sign-in got stuck. Reload the page and try again.';
+    return 'Sign-in failed' + (aad ? ' (' + aad + ')' : code ? ' (' + code + ')' : '') + ': ' + msg.split(/\n|Trace ID/)[0].slice(0, 220);
+  }
   // The public landing page: the charter in numbers, from the research data.
   function renderLanding() {
     $('#lsEvents').textContent = String(D.events.length);
@@ -1976,7 +2002,7 @@
     $('#signinBtn').addEventListener('click', async () => {
       $('#signinBtn').disabled = true; $('#signinMsg').textContent = 'A Microsoft window is open. Finish signing in there.';
       try { await Auth.signIn(); await start(); }
-      catch (e) { $('#signinBtn').disabled = false; $('#signinMsg').textContent = /user_cancelled|popup_window_error/.test(String(e && (e.errorCode || e.message))) ? 'Sign-in was cancelled, or the popup was blocked. Allow popups for this site and try again.' : 'Sign-in failed: ' + ((e && (e.errorMessage || e.message)) || e); }
+      catch (e) { $('#signinBtn').disabled = false; $('#signinMsg').textContent = signInError(e); }
     });
     document.addEventListener('keydown', (x) => { if (x.key === 'Escape') { if (!$('#pop').hidden) closePop(); else if (!$('#npanel').hidden) closeBell(); else if (!$('#meMenu').hidden) closeMenu(); else if (!$('#drawer').hidden) closeDrawer(); } });
     document.addEventListener('click', (x) => {
