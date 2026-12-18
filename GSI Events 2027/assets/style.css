@@ -602,3 +602,5 @@ h4.sub{font-size:12.5px;color:var(--muted);font-weight:500;margin:14px 0 6px}
   .lhero::after{width:320px;right:-120px}
   .lhow{padding:20px}
 }
+details.sdetails{margin-top:4px;font-size:12.5px;color:var(--muted)}details.sdetails summary{cursor:pointer}
+.slog{white-space:pre-wrap;word-break:break-all;font-family:var(--mono);font-size:11px;max-height:220px;overflow:auto;background:var(--fill);padding:8px 10px;border-radius:6px;margin:6px 0;max-width:560px}
