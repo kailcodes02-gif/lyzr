@@ -93,6 +93,15 @@
   (function () {
     var url = location.hash + location.search;
     var hasResponse = /[#?&]state=/.test(url) && /[#?&](code|error)=/.test(url);
+    // MSAL names its popup "msal.…". If this page is that popup but has nothing to hand back,
+    // never load the app here (signing in from inside the popup fails with block_nested_popups).
+    var inMsalPopup = typeof window.name === 'string' && window.name.indexOf('msal.') === 0;
+    if (!hasResponse && inMsalPopup) {
+      window.__msalBridging = true;
+      document.getElementById('signinMsg').textContent = 'This is the Microsoft sign-in window. Close it and continue in the main tab.';
+      setTimeout(function () { try { window.close(); } catch (e) { /* leave the message */ } }, 1500);
+      return;
+    }
     if (!hasResponse) return;
     window.__msalBridging = true;
     var msg = document.getElementById('signinMsg');
