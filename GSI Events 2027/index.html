@@ -9,9 +9,8 @@
 <meta name="description" content="The Lyzr Events Charter for 2027: every GSI and partner event we go to and host, why we go, and who is on it.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<!-- Microsoft sign-in (MSAL 5.22.0, served from this folder) -->
+<!-- Microsoft sign-in (MSAL 5.22.0, served from this folder). Full-page redirect, no popups. -->
 <script src="assets/vendor/msal-browser.min.js"></script>
-<script src="assets/vendor/msal-redirect-bridge.min.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -26,7 +25,7 @@
   </symbol>
 </svg>
 
-<!-- Sign-in. Also the landing page for the Microsoft popup, which hands the result back to the main window. -->
+<!-- Landing page + sign-in. Microsoft sends the signed-in user back to this same page. -->
 <div class="signin" id="signin">
   <header class="lhead">
     <div class="lwrap lrow">
@@ -84,37 +83,6 @@
   </main>
   <footer class="lwrap lfoot muted small">Lyzr internal · for the Lyzr team only · sign in with your @lyzr.com Microsoft account</footer>
 </div>
-<script>
-  // MSAL 5: when Microsoft sends the sign-in answer back to this page (inside the popup),
-  // hand it to the main window and stop here. Do not test window.opener: Microsoft's
-  // sign-in pages cut the popup's link to its opener, so it is null by now. The bridge
-  // reads the popup/redirect type from the "state" value itself.
-  window.__msalBridging = false;
-  (function () {
-    var url = location.hash + location.search;
-    var hasResponse = /[#?&]state=/.test(url) && /[#?&](code|error)=/.test(url);
-    // MSAL names its popup "msal.…". If this page is that popup but has nothing to hand back,
-    // never load the app here (signing in from inside the popup fails with block_nested_popups).
-    var inMsalPopup = typeof window.name === 'string' && window.name.indexOf('msal.') === 0;
-    if (!hasResponse && inMsalPopup) {
-      window.__msalBridging = true;
-      document.getElementById('signinMsg').textContent = 'This is the Microsoft sign-in window. Close it and continue in the main tab.';
-      setTimeout(function () { try { window.close(); } catch (e) { /* leave the message */ } }, 1500);
-      return;
-    }
-    if (!hasResponse) return;
-    window.__msalBridging = true;
-    var msg = document.getElementById('signinMsg');
-    msg.textContent = 'Finishing sign-in…';
-    if (!window.msalRedirectBridge) { msg.textContent = 'Sign-in relay failed to load. Close this window and try again.'; return; }
-    msalRedirectBridge.broadcastResponseToMainFrame().then(function () {
-      msg.textContent = 'Signed in. You can close this window.';
-      setTimeout(function () { try { window.close(); } catch (e) { /* the main window closes it */ } }, 300);
-    }).catch(function (e) {
-      msg.textContent = 'Sign-in relay failed: ' + ((e && (e.errorCode || e.message)) || e) + '. Close this window and try again.';
-    });
-  })();
-</script>
 
 <div id="app" hidden>
 <header class="top">
