@@ -89,6 +89,16 @@
   // Microsoft, you sign in, Microsoft sends you straight back here signed in. No popups, so
   // nothing for a popup blocker, a lost opener or a nested popup to break.
   const hasAuthResponse = () => /[#?&]state=/.test(location.hash + location.search) && /[#?&](code|error)=/.test(location.hash + location.search);
+  const LS_RETURN = "ev27-return", LS_RETRY = "ev27-signin-retry", LS_MSAL_LOG = "ev27-msal-log";
+  // What MSAL did, kept across the hop to Microsoft and back, for "Details for support".
+  const msalLog = {
+    lines: (() => { try { return JSON.parse(sessionStorage.getItem(LS_MSAL_LOG) || "[]"); } catch (e) { return []; } })(),
+    add(level, m) {
+      this.lines.push(new Date().toISOString().slice(11, 19) + " " + (["ERR", "WARN", "info", "verb", "trace"][level] || level) + " " + String(m).slice(0, 300));
+      if (this.lines.length > 80) this.lines.splice(0, this.lines.length - 80);
+      try { sessionStorage.setItem(LS_MSAL_LOG, JSON.stringify(this.lines)); } catch (e) { /* storage blocked */ }
+    }
+  };
   const Auth = {
     app: null, account: null, dev: "", redirecting: false,
     async init() {
@@ -100,20 +110,29 @@
         if (this.dev) return true;
       }
       if (!window.msal) throw new Error("Microsoft sign-in did not load. Check your connection and reload.");
+      msalLog.add(2, "page load " + location.pathname + location.search + (hasAuthResponse() ? " (with a sign-in answer)" : location.hash));
       this.app = new msal.PublicClientApplication({
-        auth: { clientId: CFG.msClientId, authority: "https://login.microsoftonline.com/" + CFG.msTenantId, redirectUri: location.origin + BASE, postLogoutRedirectUri: location.origin + BASE, navigateToLoginRequestUrl: true },
-        cache: { cacheLocation: "localStorage" }
+        // navigateToLoginRequestUrl false: Microsoft brings you back to this page and the answer is read
+        // here, with no extra reload in between (that reload is where the sign-in state used to get lost).
+        auth: { clientId: CFG.msClientId, authority: "https://login.microsoftonline.com/" + CFG.msTenantId, redirectUri: location.origin + BASE, postLogoutRedirectUri: location.origin + BASE, navigateToLoginRequestUrl: false },
+        cache: { cacheLocation: "localStorage" },
+        system: { loggerOptions: { logLevel: 3, piiLoggingEnabled: false, loggerCallback: (level, m) => msalLog.add(level, m) } }
       });
-      // A page that is not carrying Microsoft's answer is not mid sign-in: drop a flag an
-      // interrupted attempt left behind (otherwise MSAL says interaction_in_progress forever).
-      if (!hasAuthResponse()) this.clearStuck();
       await this.app.initialize();
-      // Coming back from Microsoft: this reads the answer out of the URL and stores the account.
+      const back = hasAuthResponse();
+      // Coming back from Microsoft: reads the answer out of the URL, stores the account, clears the hash.
       const res = await this.app.handleRedirectPromise();
-      if (res && res.account) { this.account = res.account; this.app.setActiveAccount(res.account); return true; }
+      if (res && res.account) { this.account = res.account; this.app.setActiveAccount(res.account); msalLog.add(2, "signed in"); this.restoreReturn(); return true; }
+      if (back) { msalLog.add(1, "Microsoft answered but no sign-in was in progress in this tab"); return "lost"; }
       this.account = this.app.getAllAccounts()[0] || null;
       if (this.account) this.app.setActiveAccount(this.account);
       return !!this.account;
+    },
+    // The link you had before signing in (a personal ?u= link, an #event/… link) comes back after.
+    restoreReturn() {
+      let r = ""; try { r = sessionStorage.getItem(LS_RETURN) || lsGet(LS_RETURN) || ""; sessionStorage.removeItem(LS_RETURN); } catch (e) { /* ignore */ }
+      lsSet(LS_RETURN, "");
+      history.replaceState(null, "", location.pathname + (r || ""));
     },
     clearStuck() {
       for (const st of [window.sessionStorage, window.localStorage]) {
@@ -123,9 +142,13 @@
     // Leaves the page for Microsoft; it never returns here, the page reloads signed in.
     async signIn() {
       this.redirecting = true;
-      try { await this.app.loginRedirect({ scopes: LOGIN_SCOPES, prompt: "select_account" }); }
+      const back = location.search + location.hash.replace(/^#(code|error)=.*$/, "");
+      try { sessionStorage.setItem(LS_RETURN, back); } catch (e) { /* ignore */ }
+      lsSet(LS_RETURN, back);
+      const go = () => this.app.loginRedirect({ scopes: LOGIN_SCOPES, prompt: "select_account" });
+      try { await go(); }
       catch (e) {
-        if (e && e.errorCode === "interaction_in_progress") { this.clearStuck(); await this.app.loginRedirect({ scopes: LOGIN_SCOPES, prompt: "select_account" }); return; }
+        if (e && e.errorCode === "interaction_in_progress") { msalLog.add(1, "stale interaction flag cleared"); this.clearStuck(); await go(); return; }
         this.redirecting = false; throw e;
       }
     },
@@ -137,6 +160,7 @@
         if (!interactive) throw e;
         // The page leaves for Microsoft and comes back; whatever was being saved is retried after.
         this.redirecting = true;
+        try { sessionStorage.setItem(LS_RETURN, location.search + location.hash); } catch (x) { /* ignore */ }
         await this.app.acquireTokenRedirect({ account: this.account, scopes });
         await new Promise(() => {}); // navigating away
       }
@@ -1659,6 +1683,24 @@
     $('#signinMsg').textContent = msg || 'Use your Lyzr Microsoft account.';
     $('#signinBtn').hidden = false; $('#signinBtn').disabled = false;
     $$('[data-signin]').forEach((b) => { b.hidden = false; });
+    // When sign-in did not complete, what happened, for whoever has to fix it.
+    let d = $('#signinDetails');
+    if (!d) { d = h('details', { id: 'signinDetails', class: 'sdetails' }); $('#signinMsg').after(d); }
+    put(d, h('summary', null, 'Details for support'), h('pre', { class: 'slog' }, ['page: ' + location.href, 'time: ' + new Date().toISOString(), 'browser: ' + navigator.userAgent].concat(msalLog.lines).join('\n')),
+      h('button', { class: 'link', type: 'button', onclick: () => copyText($('#signinDetails pre').textContent, 'Copied. Paste it to Kailash.') }, 'Copy details'));
+    d.hidden = !msg;
+  }
+  // Microsoft sent an answer, but this tab had no sign-in in progress (a new tab, cleared storage).
+  // Try once more by itself; the second time, ask the person to click.
+  async function lostSignIn() {
+    history.replaceState(null, '', location.pathname + location.search);
+    const last = +(lsGet(LS_RETRY) || 0);
+    if (Date.now() - last > 120000) {
+      lsSet(LS_RETRY, String(Date.now()));
+      $('#signinMsg').textContent = 'Microsoft signed you in, but this tab lost track of it. Trying once more…';
+      try { await Auth.signIn(); return; } catch (e) { showSignIn(signInError(e)); return; }
+    }
+    showSignIn('Microsoft signed you in, but this browser did not keep the sign-in state. Click Sign in once more.');
   }
   // Turn an MSAL error into something a person can act on.
   function signInError(e) {
@@ -2033,12 +2075,13 @@
     $('#signinBtn').hidden = true; $$('[data-signin]').forEach((b) => { b.hidden = true; }); $('#signinMsg').textContent = 'Loading the charter…';
     try { await Store.bootstrap(); }
     catch (e) {
+      msalLog.add(0, 'loading the plan failed after sign-in: ' + (e.status || '') + ' ' + e.message);
       if (e.status === 401) { showSignIn(e.message); return; }
       $('#signinBtn').hidden = true;
       put($('#signinMsg'), 'Could not load the plan: ' + e.message + ' ', h('button', { class: 'link', type: 'button', onclick: () => start() }, 'Try again'));
       return;
     }
-    started = true;
+    started = true; lsSet(LS_RETRY, '');
     $('#signin').hidden = true; $('#app').hidden = false;
     document.title = CFG.title || 'Partner Events 2027';
     renderFilterBar();
@@ -2054,8 +2097,9 @@
     if (hasAuthResponse()) $('#signinMsg').textContent = 'Finishing sign-in…';
     try {
       const signedIn = await Auth.init();
-      if (signedIn) await start(); else showSignIn();
-    } catch (e) { showSignIn(signInError(e)); }
+      if (signedIn === 'lost') await lostSignIn();
+      else if (signedIn) await start(); else showSignIn();
+    } catch (e) { msalLog.add(0, String((e && (e.errorCode || e.message)) || e)); showSignIn(signInError(e)); }
   }
   boot();
 }
