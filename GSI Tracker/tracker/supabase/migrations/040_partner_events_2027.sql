@@ -143,4 +143,18 @@ insert into public.ev27_people (email, name, is_owner, core) values
   ('ani@lyzr.com', 'Anirudh Narayan', false, true)
 on conflict (email) do update set is_owner = excluded.is_owner or public.ev27_people.is_owner, core = true,
   name = case when public.ev27_people.name = '' then excluded.name else public.ev27_people.name end, updated_at = now();
--- @@MORE_ROSTER@@ (Rohit and the rest are added once their directory emails are confirmed)
+-- The rest of the core team, matched against the Lyzr Microsoft directory (17 Dec 2026, confirmed by Kailash).
+insert into public.ev27_people (email, name, is_owner, core) values
+  ('rohit.mallavarapu@lyzr.com', 'Rohit Mallavarapu', true, true),
+  ('praveen.sukumar@lyzr.com', 'Praveen Sukumar', false, true),
+  ('bharath@lyzr.com', 'Bharath Bhat', false, true),
+  ('shifa@lyzr.com', 'Shifa Afzal', false, true),
+  ('kaushik.venkatesan@lyzr.com', 'Kaushik Venkatesan', false, true),
+  ('pooja@lyzr.com', 'Pooja Mehta', false, true),
+  ('aamir.shaikh@lyzr.com', 'Aamir Mushtaq Shaikh', false, true),
+  ('arko@lyzr.com', 'Arkojit Kolay', false, true),
+  ('sid@lyzr.com', 'Siddharth Asokan', false, true),
+  ('ram.motipally@lyzr.com', 'Ram Motipally', false, true)
+on conflict (email) do update set is_owner = excluded.is_owner or public.ev27_people.is_owner, core = true,
+  name = case when public.ev27_people.name in ('', 'Anju') then excluded.name else public.ev27_people.name end, updated_at = now();
+update public.ev27_people set name = 'Anju Chaudhary' where email = 'anju@lyzr.com' and name = 'Anju';
